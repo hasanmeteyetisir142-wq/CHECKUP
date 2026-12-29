@@ -33,17 +33,17 @@ function buildKeyboard(){
  if(type==='65') rows=rows.slice(1);
  if(type==='60') rows=[rows[1],rows[2],rows[3],rows[4],rows[5]];
  if(type==='60') rows[4]=[key('Ctrl','ControlLeft',1.2),key('Win','MetaLeft',1.1),key('Alt','AltLeft',1.1),key('Space','Space',5),key('Alt','AltRight',1.1),key('Ctrl','ControlRight',1.2)];
- if(type==='65'||type==='75') rows[rows.length-1].splice(-2,0,...arrows[1]);
+ if(type==='65') rows[rows.length-1].splice(-2,0,...arrows[1]);
  const special=['75','65'].includes(type);
  rows.forEach((r,i)=>{let line=document.createElement('div');line.className='keyrow';r.forEach(k=>{let el=document.createElement('div');el.className='key';el.textContent=k.label;el.dataset.code=k.code;el.style.setProperty('--w',k.w);if(k.w>1.6)el.classList.add('wide');if(k.code==='Space')el.classList.add('space');line.append(el)});root.append(line)});
- if(type==='full'||type==='tkl'){
+ if(type==='full'||type==='tkl'||type==='75'){
   const extras=document.createElement('div');extras.style.cssText='display:flex;gap:8px;justify-content:center;margin-top:3px;align-items:flex-start';
   if(type==='full'){let nav=document.createElement('div');nav.style.cssText='display:grid;gap:5px';navCluster.forEach(r=>{let line=document.createElement('div');line.className='keyrow';r.forEach(k=>line.append(makeKey(k)));nav.append(line)});extras.append(nav);
    let np=document.createElement('div');np.style.cssText='display:grid;gap:5px';numpad.forEach(r=>{let line=document.createElement('div');line.className='keyrow';r.forEach(k=>line.append(makeKey(k)));np.append(line)});extras.append(np);
   }else{let nav=document.createElement('div');nav.style.cssText='display:grid;gap:5px';[...navCluster, ...arrows].forEach(r=>{let line=document.createElement('div');line.className='keyrow';r.forEach(k=>line.append(makeKey(k)));nav.append(line)});extras.append(nav)}
   root.append(extras)
  }
- if(lang==='tr'){root.querySelectorAll('.key').forEach(el=>{if(el.dataset.code==='KeyQ')el.textContent='Q';if(el.dataset.code==='KeyW')el.textContent='W';if(el.dataset.code==='KeyI')el.textContent='I';if(el.dataset.code==='KeyO')el.textContent='O';if(el.dataset.code==='KeyZ')el.textContent='Z';if(el.dataset.code==='KeyY')el.textContent='Y'})}
+ if(lang==='tr'){const trLabels={BracketLeft:'Ğ',BracketRight:'Ü',Semicolon:'Ş',Quote:'İ',Comma:'Ö',Period:'Ç',Slash:'.'};root.querySelectorAll('.key').forEach(el=>{if(trLabels[el.dataset.code])el.textContent=trLabels[el.dataset.code]})}
  $('keyboardMeta').textContent=({full:'Tam boy (100%)',tkl:'TKL (80%)',75:'Kompakt (75%)',65:'Kompakt (65%)',60:'Mini (60%)'})[type]+' · '+(lang==='tr'?'Türkçe Q':'English US');
  renderKeys();
 }
