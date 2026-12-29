@@ -1,0 +1,36 @@
+name: Build CHECKUP for Windows
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'main.js'
+      - 'preload.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/build-windows.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Build Windows installer
+        run: npm run dist
+      - name: Publish downloadable installer
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: checkup-desktop-${{ github.run_number }}
+          name: CHECKUP Windows Installer ${{ github.run_number }}
+          files: dist/*.exe
+          generate_release_notes: true
